@@ -1,0 +1,45 @@
+/* This app's own styles. The shared shell styles are in shell.css (managed by the starter). */
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; }
+.row m-checkbox { flex: 1; min-width: 0; }
+.group { margin: 20px 0 4px; font-size: 13px; font-weight: 500; color: var(--mtrl-sys-color-on-surface-variant); text-transform: uppercase; letter-spacing: .06em; }
+
+.list { display: flex; flex-direction: column; gap: 2px; }
+.item { display: flex; align-items: center; gap: 16px; width: 100%; padding: 10px 12px; border: 0; border-radius: 16px; background: none; text-align: left; cursor: pointer; }
+.item:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 8%, transparent); }
+.item-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 14px; background: var(--mtrl-sys-color-secondary-container); color: var(--mtrl-sys-color-on-secondary-container); }
+.item-icon svg { width: 24px; height: 24px; fill: currentColor; }
+.item-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.item-name { font-size: 16px; }
+.item-note { font-size: 14px; color: var(--mtrl-sys-color-on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.when { flex: none; font-size: 12px; color: var(--mtrl-sys-color-on-surface-variant); }
+.body { margin: 0; white-space: pre-wrap; color: var(--mtrl-sys-color-on-surface-variant); }
+
+.row .item-name, .row m-checkbox { text-transform: none; }
+.seg { display: flex; margin: 8px 0; border: 1px solid var(--mtrl-sys-color-outline); border-radius: 999px; overflow: hidden; }
+.seg button { flex: 1; min-height: 40px; border: 0; background: none; font-size: 14px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--mtrl-sys-color-outline); }
+.seg [aria-pressed='true'] { background: var(--mtrl-sys-color-secondary-container); color: var(--mtrl-sys-color-on-secondary-container); font-weight: 600; }
+.seg.small { margin: 0; flex: none; }
+.seg.small button { min-height: 36px; padding: 0 10px; font-size: 13px; }
+.amt { font-size: 14px; color: var(--mtrl-sys-color-on-surface-variant); white-space: nowrap; }
+.tag { font-size: 12px; color: var(--mtrl-sys-color-on-surface-variant); margin: -10px 0 4px 40px; }
+.warn { background: var(--mtrl-sys-color-error-container); color: var(--mtrl-sys-color-on-error-container); }
+.warn h2 { display: flex; gap: 8px; align-items: center; }
+.area { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; font-size: 13px; color: var(--mtrl-sys-color-on-surface-variant); }
+.area textarea { width: 100%; padding: 10px; border: 1px solid var(--mtrl-sys-color-outline); border-radius: 8px; background: none; color: var(--mtrl-sys-color-on-surface); font: 15px/1.4 inherit; font-family: inherit; resize: vertical; }
+.alias { display: flex; align-items: center; gap: 8px; }
+.alias m-textfield { flex: 1; min-width: 0; }
+.stepper { display: flex; gap: 6px; margin: 4px 0 8px; }
+.stepper span { flex: 1; font-size: 12px; padding-top: 6px; border-top: 4px solid var(--mtrl-sys-color-outline-variant); color: var(--mtrl-sys-color-on-surface-variant); }
+.stepper span.on { border-color: var(--mtrl-sys-color-primary); color: var(--mtrl-sys-color-on-surface); font-weight: 600; }
+.next { display: flex; gap: 8px; justify-content: flex-end; margin-top: 24px; }
+.cook .content { padding-bottom: 32px; }
+.cook .next { justify-content: space-between; }
+.big { font-size: 24px; line-height: 1.45; margin: 16px 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { padding: 8px 12px; border-radius: 10px; font-size: 16px; background: var(--mtrl-sys-color-secondary-container); color: var(--mtrl-sys-color-on-secondary-container); }
+.timer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.timer strong { font-size: 36px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.stepline { display: flex; gap: 12px; width: 100%; padding: 8px 0; border: 0; background: none; text-align: left; font-size: 16px; line-height: 1.45; }
+.stepline b { flex: none; width: 24px; }
+.stepline.past { opacity: .55; }

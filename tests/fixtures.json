@@ -1,0 +1,239 @@
+[
+ {
+  "line": "2 peppers",
+  "items": [
+   {
+    "name": "black pepper",
+    "parents": [
+     "pepper"
+    ],
+    "note": "",
+    "matched": true
+   }
+  ]
+ },
+ {
+  "line": "1 thumb fresh turmeric, grated",
+  "items": [
+   {
+    "name": "thumb turmeric",
+    "parents": [],
+    "note": "fresh; grated",
+    "matched": false
+   }
+  ]
+ },
+ {
+  "line": "2 tbsp toasted sesame oil",
+  "items": [
+   {
+    "name": "sesame oil",
+    "parents": [
+     "vegetable oil"
+    ],
+    "note": "toasted",
+    "matched": true
+   }
+  ]
+ },
+ {
+  "line": "100g baby corn",
+  "items": [
+   {
+    "name": "corn",
+    "parents": [
+     "cereal"
+    ],
+    "note": "baby",
+    "matched": true
+   }
+  ]
+ },
+ {
+  "line": "200ml whole milk",
+  "items": [
+   {
+    "name": "milk",
+    "parents": [
+     "dairy"
+    ],
+    "note": "whole",
+    "matched": true
+   }
+  ]
+ },
+ {
+  "line": "2 x 400g tins chopped tomatoes",
+  "items": [
+   {
+    "name": "tinned tomatoes",
+    "parents": [],
+    "note": "",
+    "matched": true
+   }
+  ]
+ },
+ {
+  "line": "2 portions cooked rice",
+  "items": [
+   {
+    "name": "rice",
+    "parents": [],
+    "note": "cooked",
+    "matched": true
+   }
+  ]
+ },
+ {
+  "line": "desiccated (shredded coconut)",
+  "items": [
+   {
+    "name": "desiccated coconut",
+    "parents": [
+     "coconut"
+    ],
+    "note": "",
+    "matched": true
+   }
+  ]
+ },
+ {
+  "line": "400g tin chickpeas in water, drained",
+  "items": [
+   {
+    "name": "tins chickpea",
+    "parents": [],
+    "note": "drained",
+    "matched": false
+   }
+  ]
+ },
+ {
+  "line": "a pinch of saffron",
+  "items": [
+   {
+    "name": "saffron",
+    "parents": [],
+    "note": "",
+    "matched": false
+   }
+  ]
+ },
+ {
+  "line": "3-4 spring onions, finely sliced",
+  "items": [
+   {
+    "name": "spring onion",
+    "parents": [
+     "onion"
+    ],
+    "note": "finely sliced",
+    "matched": true
+   }
+  ]
+ },
+ {
+  "line": "1½ cups plain flour",
+  "items": [
+   {
+    "name": "plain flour",
+    "parents": [],
+    "note": "",
+    "matched": false
+   }
+  ]
+ },
+ {
+  "line": "juice of 1 lemon",
+  "items": [
+   {
+    "name": "lemon",
+    "parents": [
+     "citrus fruit"
+    ],
+    "note": "juice of",
+    "matched": true
+   }
+  ]
+ },
+ {
+  "line": "olive oil, for frying",
+  "items": [
+   {
+    "name": "olive oil",
+    "parents": [
+     "vegetable oil"
+    ],
+    "note": "",
+    "matched": true
+   }
+  ]
+ },
+ {
+  "line": "250g block halloumi, cut into 1cm slices",
+  "items": [
+   {
+    "name": "halloumi",
+    "parents": [
+     "cheese"
+    ],
+    "note": "cut into 1 cm slices",
+    "matched": true
+   }
+  ]
+ },
+ {
+  "line": "2 tbsp crème fraîche",
+  "items": [
+   {
+    "name": "crème fraîche",
+    "parents": [
+     "sour cream"
+    ],
+    "note": "",
+    "matched": true
+   }
+  ]
+ },
+ {
+  "line": "1 large free-range egg",
+  "items": [
+   {
+    "name": "egg",
+    "parents": [],
+    "note": "free-range",
+    "matched": true
+   }
+  ]
+ },
+ {
+  "line": "salt and freshly ground black pepper",
+  "items": [
+   {
+    "name": "salt",
+    "parents": [],
+    "note": "freshly ground",
+    "matched": true
+   },
+   {
+    "name": "black pepper",
+    "parents": [
+     "pepper"
+    ],
+    "note": "freshly ground",
+    "matched": true
+   }
+  ]
+ },
+ {
+  "line": "1 x 200g jar roasted red peppers, drained",
+  "items": [
+   {
+    "name": "roasted red pepper",
+    "parents": [],
+    "note": "drained",
+    "matched": false
+   }
+  ]
+ }
+]
