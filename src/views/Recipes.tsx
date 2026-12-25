@@ -6,6 +6,7 @@ import { live, slug, type Recipe } from '../model';
 import { Area, go, Group } from '../parts';
 import { fromJson, parseRecipe, stamp, toMarkdown } from '../recipe';
 import { useStore } from '../store';
+import { isPlanned, nextDays } from '../week';
 import { Empty, Fab } from '../ui';
 
 type Mode = 'paste' | 'write';
@@ -28,7 +29,7 @@ export function Recipes() {
   // Every word must appear in the title or an ingredient line, so this also finds recipes by ingredient.
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const found = all.filter(({ p }) => { const text = `${p.title} ${p.lines.map((l) => l.text).join(' ')}`.toLowerCase(); return words.every((w) => text.includes(w)); });
-  const planned = found.filter(({ r }) => state.plan[r.id]?.planned && !state.plan[r.id].deleted);
+  const planned = found.filter(({ r }) => isPlanned(state.plan[r.id], nextDays()[0]));
   const rest = found.filter((x) => !planned.includes(x));
 
   const add = (title: string, text: string) => {

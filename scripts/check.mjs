@@ -10,6 +10,7 @@ import { fromJson, minutes, parseRecipe, setChecked, stamp, tickLines, toMarkdow
 import { sampleState } from '../src/sample.ts';
 import { doubleBuys, mentioned, mirror, sectionOf, shoppingList, tickState, total } from '../src/shop.ts';
 import { syncState } from '../src/syncCore.ts';
+import { isOn, isPlanned, nextDays, setDay } from '../src/week.ts';
 
 let failed = 0;
 const check = (name, ok) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}`); if (!ok) failed++; };
@@ -68,6 +69,21 @@ s.extras.a = { id: 'a', name: 'Washing-up liquid', updatedAt: 1 };
   check('a visitor addition joins the list', list().some((e) => e.name.startsWith('biscuit')));
   t.shared['f-3'] = { id: 'f-3', item: 'onion', by: 'Gran', done: false, updatedAt: 4 };
   check('a visitor can untick', doubleBuys(tickState(t)).length === 0);
+}
+
+// calendar
+{
+  const [today, , third] = nextDays(new Date(2026, 11, 28));
+  check('seven days across a year end', nextDays(new Date(2026, 11, 28))[6] === '2027-01-03');
+  const p = setDay(undefined, 'stew', third, true, today);
+  check('putting a recipe on a day plans it', isPlanned(p, today) && isOn(p, third) && !isOn(p, today));
+  check('taking it off keeps it planned', isPlanned(setDay(p, 'stew', third, false, today), today) && setDay(p, 'stew', third, false, today).days.length === 0);
+  const eaten = { ...p, bought: true, days: ['2026-12-20'] };
+  check('planned status ends once shopped for and past', !isPlanned(eaten, today) && isPlanned({ ...eaten, days: [third] }, today));
+  check('planning it again needs shopping again', setDay(eaten, 'stew', third, true, today).bought === false);
+  const weekly = { ...eaten, weekly: true, days: ['2026-12-23'] };
+  check('a weekly recipe repeats on its weekday', isPlanned(weekly, today) && isOn(weekly, '2026-12-30') && !isOn(weekly, today));
+  check('a weekly recipe can be taken off', !isOn(setDay(weekly, 'stew', '2026-12-30', false, today), '2026-12-30'));
 }
 
 // files

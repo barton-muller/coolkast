@@ -2,19 +2,21 @@ import { useState } from 'react';
 import { Dialog } from '../Dialog';
 import { device } from '../device';
 import { live, slug } from '../model';
-import { Check, go, Group, Seg } from '../parts';
+import { Check, Group, Seg } from '../parts';
 import { stamp, tickLines } from '../recipe';
 import { doubleBuys, plannedRecipes, SECTIONS, total, type Entry } from '../shop';
 import { useStore } from '../store';
 import { configured } from '../sync';
 import { Empty, Fab, Ico } from '../ui';
 import { useShop } from '../useShop';
+import { Have } from './Have';
 
 export function Shop() {
   const { state, put, remove, sync, status, cfg } = useStore();
   const { ready, list, ticks } = useShop();
   const [by, setBy] = useState<'section' | 'meal'>('section');
   const [till, setTill] = useState(false);
+  const [checking, setChecking] = useState(false);
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState('');
   const bought = list.filter((e) => ticks.get(e.name)?.done);
@@ -100,19 +102,21 @@ export function Shop() {
     );
   }
 
+  if (checking) return <Have onDone={() => setChecking(false)} />;
+
   return (
     <>
       <div className="actions-row">
-        <m-button variant="tonal" onClick={() => go('plan')}>Plan the week</m-button>
+        <m-button variant="tonal" onClick={() => setChecking(true)}>Check what we have</m-button>
         {!!list.length && <m-button variant="filled" onClick={atTill}>At the till</m-button>}
       </div>
       {!!list.length && <Seg label="Sort" options={[['section', 'By section'], ['meal', 'By meal']]} value={by} onChange={setBy} />}
-      {ready && !list.length && <Empty icon="shopping_cart" title="Nothing to buy" text="Plan the week or add an item." />}
+      {ready && !list.length && <Empty icon="shopping_cart" title="Nothing to buy" text="Plan a meal or add an item." />}
       {by === 'section' ? bySection(list) : byMeal()}
       <Fab label="Add item" onClick={() => setAdding(true)} />
       <Dialog open={adding} title="Add to the list" onClose={close}
         actions={<><m-button variant="text" onClick={close}>Cancel</m-button><m-button variant="filled" disabled={!name.trim() || undefined} onClick={add}>Add</m-button></>}>
-        <m-textfield label="Item" variant="outlined" value={name} onInput={(e: any) => setName(e.target.value)} onKeyDown={(e: any) => e.key === 'Enter' && add()} />
+        <m-textfield label="Item" variant="outlined" value={name} onInput={(e: any) => setName(e.target.value)} onKeyDown={(e: any) => { if (e.key === 'Enter') { e.preventDefault(); add(); } }} />
       </Dialog>
     </>
   );

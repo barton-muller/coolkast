@@ -2,7 +2,7 @@
 
 Recipes, a week plan, a shopping list and a cupboard, kept in a git repo you own. The name is a pun on *koelkast*, Dutch for fridge.
 
-![Recipes, week plan, shopping list and cooking mode](docs/img/overview.png)
+![Recipes, week calendar, shopping list and cooking mode](docs/img/overview.png)
 
 [Open the app](https://barton-muller.github.io/coolkast/) · [Install](#install) · [Your data](#your-data) · [Features](#features)
 
@@ -20,7 +20,7 @@ Coolkast writes to a folder `coolkast/` in a repo you choose. **Use a private re
 
 - Add recipes by link (Android app), by pasting recipe JSON or a page's source, by importing markdown files, or by hand.
 - Search by name or ingredient.
-- Plan the week: pick meals, check the cupboard, add extras.
+- Put recipes on the next seven days. Check what you already have before you shop.
 - The list joins ingredients that mean the same thing and adds up amounts that are compatible.
 - Sort the list by shop section or by meal. It works with no signal.
 - At the till, sync. Things two phones both ticked are flagged.

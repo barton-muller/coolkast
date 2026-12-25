@@ -17,11 +17,12 @@ Coolkast: recipes, a week plan, a shopping list and a cupboard for two people, m
 ## Layout
 - `src/model.ts`: records and files. Recipes are `recipes/*.md`, the rest is one JSON file per kind.
 - `src/ingredients.ts`, `src/parser.ts`, `src/data/`: ingredient parsing and naming.
+- `src/week.ts`: planned status and calendar days.
 - `src/recipe.ts`: recipe markdown and recipe JSON.
 - `src/shop.ts`: the shopping list, amounts and shop sections.
 - `src/family.ts`, `src/views/Family.tsx`, `src/views/Share.tsx`: the family link. It can read and append to `shared.json` only.
 - `src/link.ts`: recipe pages fetched natively in the Tauri app.
-- `src/views/`: Recipes, Recipe, Cook, Plan, Shop, Pantry, Settings.
+- `src/views/`: Recipes, Recipe, Cook, Week, Shop, Pantry, Settings.
 
 ## Deploy
 A push to `main` publishes to GitHub Pages. A version bump in `package.json` also builds the apps.

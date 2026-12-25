@@ -29,9 +29,6 @@
 .area textarea { width: 100%; padding: 10px; border: 1px solid var(--mtrl-sys-color-outline); border-radius: 8px; background: none; color: var(--mtrl-sys-color-on-surface); font: 15px/1.4 inherit; font-family: inherit; resize: vertical; }
 .alias { display: flex; align-items: center; gap: 8px; }
 .alias m-textfield { flex: 1; min-width: 0; }
-.stepper { display: flex; gap: 6px; margin: 4px 0 8px; }
-.stepper span { flex: 1; font-size: 12px; padding-top: 6px; border-top: 4px solid var(--mtrl-sys-color-outline-variant); color: var(--mtrl-sys-color-on-surface-variant); }
-.stepper span.on { border-color: var(--mtrl-sys-color-primary); color: var(--mtrl-sys-color-on-surface); font-weight: 600; }
 .next { display: flex; gap: 8px; justify-content: flex-end; margin-top: 24px; }
 .cook .content { padding-bottom: 32px; }
 .cook .next { justify-content: space-between; }
@@ -44,3 +41,11 @@
 .stepline b { flex: none; width: 24px; }
 .stepline.past { opacity: .55; }
 .link { word-break: break-all; font-size: 12px; }
+.day { border-top: 1px solid var(--mtrl-sys-color-outline-variant); padding: 2px 0 6px; }
+.day .row { min-height: 44px; }
+.day h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.meal { display: flex; align-items: center; gap: 4px; margin: 4px 0; border-radius: 12px; background: var(--mtrl-sys-color-secondary-container); color: var(--mtrl-sys-color-on-secondary-container); }
+.meal button { flex: 1; min-width: 0; min-height: 40px; padding: 8px 12px; border: 0; background: none; text-align: left; font-size: 15px; cursor: pointer; }
+.days { display: flex; gap: 4px; margin-top: 12px; }
+.days button { flex: 1; min-width: 0; min-height: 40px; padding: 0; border: 1px solid var(--mtrl-sys-color-outline); border-radius: 10px; background: none; font-size: 13px; cursor: pointer; }
+.days [aria-pressed='true'] { border-color: var(--mtrl-sys-color-primary); background: var(--mtrl-sys-color-primary); color: var(--mtrl-sys-color-on-primary); }

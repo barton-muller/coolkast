@@ -3,15 +3,23 @@ import { expect, test } from '@playwright/test';
 test('plan a week, shop, finish', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/#/plan');
-  await page.getByText('Sample: tomato pasta').click();
-  await page.getByRole('button', { name: 'Next', exact: true }).click();
-  await expect(page.getByText('These meals use things')).toBeVisible();
-  await page.getByRole('group', { name: 'garlic' }).getByRole('button', { name: 'Out' }).click();
-  await page.getByRole('button', { name: 'Next', exact: true }).click();
-  await page.getByRole('textbox', { name: 'Add something else' }).fill('Coffee');
-  await page.getByRole('textbox', { name: 'Add something else' }).press('Enter');
-  await page.getByRole('button', { name: /Make list/ }).click();
+  await page.goto('/#/week');
+  await page.getByRole('button', { name: 'Add a recipe on Tomorrow' }).click();
+  await page.getByRole('button', { name: 'Sample: tomato pasta' }).click();
+  await expect(page.getByRole('button', { name: 'Take Sample: tomato pasta off Tomorrow' })).toBeVisible();
+  await page.goto('/#/recipes');
+  await expect(page.getByRole('heading', { name: 'Planned' })).toBeVisible();
+
+  await page.goto('/#/shop');
+  await page.getByRole('button', { name: 'Check what we have' }).click();
+  await page.getByRole('group', { name: 'garlic' }).getByRole('button', { name: 'Need' }).click();
+  await page.getByRole('group', { name: 'basil' }).getByRole('button', { name: 'Have' }).click();
+  await page.getByRole('button', { name: 'Done' }).click();
+  await expect(page.getByText('basil', { exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Add item' }).click();
+  await page.getByRole('textbox', { name: 'Item' }).fill('Coffee');
+  await page.getByRole('textbox', { name: 'Item' }).press('Enter');
+  await expect(page.locator('m-dialog[open]')).toHaveCount(0);
 
   for (const name of ['garlic', 'tinned tomatoes', 'coffee']) await expect(page.getByText(name, { exact: true })).toBeVisible();
   await expect(page.getByText('olive oil', { exact: true })).toHaveCount(0);
@@ -38,7 +46,7 @@ test('add a recipe from JSON and cook it', async ({ page }) => {
 });
 
 test('no layout overflow', async ({ page }) => {
-  for (const path of ['', '#/shop', '#/plan', '#/pantry', '#/settings', '#/cook/sample-lentil-soup']) {
+  for (const path of ['', '#/shop', '#/week', '#/pantry', '#/settings', '#/cook/sample-lentil-soup']) {
     await page.goto(`/${path}`);
     await page.locator('m-top-app-bar').waitFor({ state: 'attached' });
     await page.waitForTimeout(300);

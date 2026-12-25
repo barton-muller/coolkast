@@ -6,7 +6,8 @@ export interface Rec { id: string; updatedAt: number; deleted?: boolean; sample?
 export type Status = 'have' | 'low' | 'out';
 export interface Recipe extends Rec { text: string }
 export interface Pantry extends Rec { name: string; status: Status }
-export interface Plan extends Rec { planned: boolean; weekly: boolean; bought: boolean }
+// `days` are dates (YYYY-MM-DD) the recipe is on the calendar.
+export interface Plan extends Rec { planned: boolean; weekly: boolean; bought: boolean; days?: string[] }
 export interface Extra extends Rec { name: string }
 export interface Tick extends Rec { item: string; by: string; done: boolean }
 export interface Skip extends Rec { item: string }
@@ -105,7 +106,7 @@ Written by Coolkast. Keep this repo private: it holds your recipes.
 
 - \`recipes/*.md\`: one recipe each, with an \`## Ingredients\` checklist and \`## Instructions\`. An unticked box means you do not have it.
 - \`pantry.json\`: \`{ name, status: have|low|out }\`
-- \`plan.json\`: \`{ planned, weekly, bought }\`, keyed by recipe file name
+- \`plan.json\`: \`{ planned, weekly, bought, days: ["YYYY-MM-DD"] }\`, keyed by recipe file name
 - \`extras.json\`: \`{ name }\`
 - \`ticks.json\`: \`{ item, by, done }\`, one per item and device
 - \`skips.json\`: \`{ item }\`, already got this week

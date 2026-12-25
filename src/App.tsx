@@ -9,15 +9,15 @@ import { useFamilyMirror } from './useShop';
 import { Cook } from './views/Cook';
 import { Family } from './views/Family';
 import { Pantry } from './views/Pantry';
-import { Plan } from './views/Plan';
 import { Recipe } from './views/Recipe';
 import { Recipes } from './views/Recipes';
 import { Settings } from './views/Settings';
 import { Shop } from './views/Shop';
+import { Week } from './views/Week';
 
 const PAGES = {
   recipes: ['recipes', 'Recipes'], recipe: ['recipes', 'Recipe'], cook: ['recipes', 'Cook'], shop: ['shop', 'Shop'],
-  plan: ['shop', 'Plan the week'], pantry: ['pantry', 'Cupboard'], settings: ['settings', 'Settings'],
+  week: ['week', 'Next 7 days'], pantry: ['pantry', 'Cupboard'], settings: ['settings', 'Settings'],
 } as const;
 type Page = keyof typeof PAGES;
 
@@ -54,6 +54,7 @@ function Main() {
 
   const views: ShellView[] = [
     { id: 'recipes', label: 'Recipes', icon: icon('menu_book') },
+    { id: 'week', label: 'Week', icon: icon('calendar_month') },
     { id: 'shop', label: 'Shop', icon: icon('shopping_cart') },
     { id: 'pantry', label: 'Cupboard', icon: icon('kitchen') },
     { id: 'settings', label: 'Settings', icon: icon('settings'), badge: configured(cfg) ? 0 : 1 },
@@ -74,7 +75,7 @@ function Main() {
       {route.page === 'recipes' && <Recipes />}
       {route.page === 'recipe' && <Recipe key={route.id} id={route.id} />}
       {route.page === 'shop' && <Shop />}
-      {route.page === 'plan' && <Plan />}
+      {route.page === 'week' && <Week />}
       {route.page === 'pantry' && <Pantry />}
       {route.page === 'settings' && <Settings />}
     </AppShell>
