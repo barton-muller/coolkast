@@ -42,6 +42,7 @@ export function Shop() {
     for (const e of list) if (!done.has(e.name)) put('extras', { name: e.name });
     for (const t of live(state.ticks)) remove('ticks', t.id);
     for (const s of live(state.skips)) remove('skips', s.id);
+    for (const r of live(state.shared)) if (r.by) remove('shared', r.id);
     for (const { plan } of plannedRecipes(state)) put('plan', { id: plan.id, bought: true });
     setTill(false);
   };

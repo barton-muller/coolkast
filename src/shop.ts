@@ -1,6 +1,6 @@
 // The shopping list is computed from the plan, the recipes and the cupboard. It is never stored.
 import type { Amount, Parsed as Item } from './ingredients.ts';
-import { live, type State } from './model.ts';
+import { live, slug, type Shared, type State } from './model.ts';
 import { parseRecipe } from './recipe.ts';
 
 export type Parse = (line: string) => Item[];
@@ -61,7 +61,7 @@ export function mentioned(s: State, parse: Parse): Entry[] {
       }
     }
   }
-  for (const x of live(s.extras)) {
+  for (const x of [...live(s.extras), ...familyAdds(s).map((a) => ({ name: a.item }))]) {
     const [hit] = parse(x.name);
     entry(hit?.matched ? hit.name : x.name.toLowerCase()).extra = true;
   }
@@ -119,17 +119,50 @@ export function total(uses: Use[]): string {
   }).join(' + ');
 }
 
+export const familyAdds = (s: State) => live(s.shared).filter((r) => r.by && r.add);
+
+// Visitors can only add records, so their latest one per item counts.
+export function familyTicks(s: State): Shared[] {
+  const latest = new Map<string, Shared>();
+  for (const r of live(s.shared).sort((a, b) => a.updatedAt - b.updatedAt)) if (r.by && !r.add) latest.set(`${r.by}\n${r.item}`, r);
+  return [...latest.values()];
+}
+
 export interface ItemState { done: boolean; by: string[] }
 
 export function tickState(s: State): Map<string, ItemState> {
   const out = new Map<string, ItemState>();
-  for (const t of live(s.ticks)) {
+  for (const t of [...live(s.ticks), ...familyTicks(s)]) {
     if (!t.done) continue;
     const v = out.get(t.item) ?? { done: true, by: [] };
-    v.by.push(t.by);
+    v.by.push(t.by!);
     out.set(t.item, v);
   }
   return out;
 }
 
 export const doubleBuys = (ticks: Map<string, ItemState>) => [...ticks].filter(([, v]) => v.by.length > 1);
+
+// The records that make shared.json match the list. Only what differs is returned.
+export function mirror(s: State, list: Entry[], now = Date.now()): Shared[] {
+  const want = new Map(list.map((e) => [`list-${slug(e.name)}`, { item: e.name, amount: total(e.uses), section: e.section }]));
+  const out: Shared[] = [];
+  for (const [id, w] of want) {
+    const r = s.shared[id];
+    if (!r || r.deleted || r.item !== w.item || r.amount !== w.amount || r.section !== w.section) out.push({ id, ...w, updatedAt: now });
+  }
+  for (const r of live(s.shared)) if (r.id.startsWith('list-') && !r.by && !want.has(r.id)) out.push({ ...r, deleted: true, updatedAt: now });
+  // The app's own ticks, so visitors see what is already in the trolley.
+  for (const e of list) {
+    const id = `list-${slug(e.name)}`;
+    const done = live(s.ticks).some((t) => t.item === e.name && t.done);
+    const r = out.find((x) => x.id === id) ?? s.shared[id];
+    if (r && !!r.done !== done) {
+      const next = { ...r, done, updatedAt: now };
+      const at = out.findIndex((x) => x.id === id);
+      if (at < 0) out.push(next);
+      else out[at] = next;
+    }
+  }
+  return out;
+}

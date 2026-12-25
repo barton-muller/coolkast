@@ -1,2 +1,2 @@
-# Caches the 3 MB ingredient parser for offline use.
+# Caches the 3 MB ingredient parser for offline use, and lets the page reach the share service.
 vite.config.ts

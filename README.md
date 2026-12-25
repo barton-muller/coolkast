@@ -8,7 +8,9 @@ Recipes, a week plan, a shopping list and a cupboard, kept in a git repo you own
 
 ## Install
 
-Open the web app on your phone and choose "Add to home screen". Android and macOS builds are not released yet.
+Open the web app on your phone and choose "Add to home screen".
+
+The Android app can also add a recipe from its link. No release is published yet. To publish one, run `scripts/setup-release.sh` once, then bump `version` in `package.json`.
 
 ## Your data
 
@@ -16,19 +18,20 @@ Coolkast writes to a folder `coolkast/` in a repo you choose. **Use a private re
 
 ## Features
 
-- Add recipes by pasting recipe JSON or a page's source, by importing markdown files, or by hand.
+- Add recipes by link (Android app), by pasting recipe JSON or a page's source, by importing markdown files, or by hand.
 - Search by name or ingredient.
 - Plan the week: pick meals, check the cupboard, add extras.
 - The list joins ingredients that mean the same thing and adds up amounts that are compatible.
 - Sort the list by shop section or by meal. It works with no signal.
 - At the till, sync. Things two phones both ticked are flagged.
+- A family link: others can see the list, tick items and add to it, and nothing else.
 - Cooking mode with large steps, timers and the screen kept on.
 
-Not built yet: importing from a link, sharing with family, and release builds.
+The family link uses [git-as-backend-central](https://github.com/barton-muller/git-as-backend-central). It keeps a token for your data repo, encrypted with the link's secret. Use a fine-grained token limited to that repo. Anyone who has the link can use it, so turn it off when you are done.
 
 ## About this project
 
-Written by an AI assistant (Claude). Checked with model, parser and sync tests in Node and browser tests at phone and desktop sizes. The Android and macOS shells have not been built or tried.
+Written by an AI assistant (Claude). Checked with model, parser and sync tests in Node and browser tests at phone and desktop sizes. A debug Android build compiles. It has not been tried on a device. macOS has not been built.
 
 ## For developers
 

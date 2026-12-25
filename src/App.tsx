@@ -5,7 +5,9 @@ import { icon } from './icons';
 import { useStore } from './store';
 import { configured } from './sync';
 import { Ico } from './ui';
+import { useFamilyMirror } from './useShop';
 import { Cook } from './views/Cook';
+import { Family } from './views/Family';
 import { Pantry } from './views/Pantry';
 import { Plan } from './views/Plan';
 import { Recipe } from './views/Recipe';
@@ -19,12 +21,23 @@ const PAGES = {
 } as const;
 type Page = keyof typeof PAGES;
 
+const readFamily = () => {
+  const m = /^#\/family\/([\w-]+)\.([\w-]+)$/.exec(location.hash);
+  return m ? { shareId: m[1], secret: m[2] } : null;
+};
+const family = readFamily();
+
 const read = (): { page: Page; id: string } => {
   const [page, id = ''] = location.hash.replace(/^#\/?/, '').split('?')[0].split('/');
   return { page: page in PAGES ? (page as Page) : 'recipes', id };
 };
 
 export function App() {
+  return family ? <Family share={family} /> : <Main />;
+}
+
+function Main() {
+  useFamilyMirror();
   const [route, setRoute] = useState(read);
   const { ready, status, undo, redo, canUndo, canRedo, sync, cfg } = useStore();
   useEffect(() => {

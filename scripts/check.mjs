@@ -8,7 +8,7 @@ import { createParser } from '../src/ingredients.ts';
 import { emptyState, fromFiles, mergeState, toFiles } from '../src/model.ts';
 import { fromJson, minutes, parseRecipe, setChecked, stamp, tickLines, toMarkdown } from '../src/recipe.ts';
 import { sampleState } from '../src/sample.ts';
-import { doubleBuys, mentioned, sectionOf, shoppingList, tickState, total } from '../src/shop.ts';
+import { doubleBuys, mentioned, mirror, sectionOf, shoppingList, tickState, total } from '../src/shop.ts';
 import { syncState } from '../src/syncCore.ts';
 
 let failed = 0;
@@ -50,6 +50,24 @@ s.extras.a = { id: 'a', name: 'Washing-up liquid', updatedAt: 1 };
   s.recipes.stew.text = md.replace('- [x] 2 onions', '- [ ] 2 onions');
   check('an unticked line forces the item on', names().includes('onion'));
   check('sections', sectionOf('tinned tomatoes') === 'Tins and jars' && sectionOf('onion') === 'Fruit and veg' && sectionOf('black pepper') === 'Herbs and spices' && sectionOf('bell pepper') === 'Fruit and veg' && sectionOf('butternut squash') === 'Fruit and veg' && sectionOf('ground pork') === 'Meat and fish');
+}
+
+// family list
+{
+  const t = structuredClone(s);
+  const list = () => shoppingList(t, mentioned(t, parse));
+  const apply = () => { for (const r of mirror(t, list())) t.shared[r.id] = r; };
+  apply();
+  check('the shared list mirrors the list', Object.values(t.shared).length === list().length && mirror(t, list()).length === 0);
+  t.ticks.a = { id: 'a', item: 'onion', by: 'Me', done: true, updatedAt: 2 };
+  apply();
+  check('a tick is mirrored', t.shared['list-onion'].done === true && mirror(t, list()).length === 0);
+  t.shared['f-1'] = { id: 'f-1', item: 'onion', by: 'Gran', done: true, updatedAt: 3 };
+  t.shared['f-2'] = { id: 'f-2', item: 'biscuits', by: 'Gran', add: true, updatedAt: 3 };
+  check('a visitor tick makes a double buy', doubleBuys(tickState(t)).length === 1);
+  check('a visitor addition joins the list', list().some((e) => e.name.startsWith('biscuit')));
+  t.shared['f-3'] = { id: 'f-3', item: 'onion', by: 'Gran', done: false, updatedAt: 4 };
+  check('a visitor can untick', doubleBuys(tickState(t)).length === 0);
 }
 
 // files

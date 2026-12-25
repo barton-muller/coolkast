@@ -4,6 +4,8 @@ pub fn run() {
     // opener: open the sign-in page in the system browser. oauth: a one-shot localhost listener that catches the redirect.
     .plugin(tauri_plugin_opener::init())
     .plugin(tauri_plugin_oauth::init())
+    // http: fetch a recipe page natively, so CORS does not apply.
+    .plugin(tauri_plugin_http::init())
     .setup(|app| {
       if cfg!(debug_assertions) {
         app.handle().plugin(

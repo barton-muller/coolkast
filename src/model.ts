@@ -11,6 +11,9 @@ export interface Extra extends Rec { name: string }
 export interface Tick extends Rec { item: string; by: string; done: boolean }
 export interface Skip extends Rec { item: string }
 export interface Alias extends Rec { alias: string; canonical: string }
+// shared.json is the only file a family link can read. The app writes `list-*` records; visitors only add records with `by`.
+export interface Shared extends Rec { item: string; by?: string; done?: boolean; add?: boolean; amount?: string; section?: string }
+export interface Link extends Rec { shareId: string; secret: string }
 
 export interface State {
   recipes: Record<string, Recipe>;
@@ -20,10 +23,12 @@ export interface State {
   ticks: Record<string, Tick>;
   skips: Record<string, Skip>;
   aliases: Record<string, Alias>;
+  shared: Record<string, Shared>;
+  links: Record<string, Link>;
 }
 export type Kind = keyof State;
-export const KINDS: readonly Kind[] = ['recipes', 'pantry', 'plan', 'extras', 'ticks', 'skips', 'aliases'];
-export const emptyState = (): State => ({ recipes: {}, pantry: {}, plan: {}, extras: {}, ticks: {}, skips: {}, aliases: {} });
+export const KINDS: readonly Kind[] = ['recipes', 'pantry', 'plan', 'extras', 'ticks', 'skips', 'aliases', 'shared', 'links'];
+export const emptyState = (): State => ({ recipes: {}, pantry: {}, plan: {}, extras: {}, ticks: {}, skips: {}, aliases: {}, shared: {}, links: {} });
 
 // Recipes are one markdown file each, so they stay readable in Obsidian or any editor. Everything else is one JSON file per kind.
 const RECIPE = /^recipes\/([^/]+)\.md$/;
@@ -105,6 +110,8 @@ Written by Coolkast. Keep this repo private: it holds your recipes.
 - \`ticks.json\`: \`{ item, by, done }\`, one per item and device
 - \`skips.json\`: \`{ item }\`, already got this week
 - \`aliases.json\`: \`{ alias, canonical }\`
+- \`shared.json\`: the list a family link shows, and what visitors ticked or added
+- \`links.json\`: the family link, \`{ shareId, secret }\`. Whoever has it can read \`shared.json\`
 
 Every JSON record also has \`id\` (its key) and \`updatedAt\` (epoch milliseconds). When you edit by hand or with a script:
 

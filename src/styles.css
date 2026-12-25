@@ -43,3 +43,4 @@
 .stepline { display: flex; gap: 12px; width: 100%; padding: 8px 0; border: 0; background: none; text-align: left; font-size: 16px; line-height: 1.45; }
 .stepline b { flex: none; width: 24px; }
 .stepline.past { opacity: .55; }
+.link { word-break: break-all; font-size: 12px; }

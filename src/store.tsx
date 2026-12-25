@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { SyncBase } from 'git-as-backend/merge';
 import { finishSignIn, loadAuth, type AuthState } from './auth';
-import { emptyState, id as newId, mergeState, type Kind, type Rec, type State } from './model';
+import { emptyState, id as newId, mergeState, type Kind, type Rec, type Shared, type State } from './model';
 import { sampleState } from './sample';
 import { get, set } from './storage';
 import { configured, syncNow, type SyncConfig } from './sync';
@@ -14,6 +14,8 @@ interface Api {
   state: State;
   put: <K extends Kind>(kind: K, rec: Partial<State[K][string]> & { id?: string }) => string;
   remove: (kind: Kind, id: string) => void;
+  // Writes records the app derives itself, outside the undo history.
+  mirror: (records: Shared[]) => void;
   undo: () => void;
   redo: () => void;
   canUndo: boolean;
@@ -121,6 +123,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     later();
   }, [commit, later, pushUndo]);
 
+  const mirror = useCallback((records: Shared[]) => {
+    if (!records.length) return;
+    commit({ ...stateRef.current, shared: { ...stateRef.current.shared, ...Object.fromEntries(records.map((r) => [r.id, r])) } });
+    later();
+  }, [commit, later]);
+
   // Undo and redo put a record back with a fresh `updatedAt`, so the step syncs and never reverts other devices' edits.
   // Each returns the step that reverses it, so the other direction can run next.
   const apply = useCallback((step: UndoStep[]) => {
@@ -197,7 +205,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [sync]);
 
   const api = useMemo<Api>(() => ({
-    ready, state, put, remove, undo, redo, canUndo: depth.undo > 0, canRedo: depth.redo > 0, clearSamples, cfg, setCfg, auth, refreshAuth, status, message, lastSynced, sync,
-  }), [ready, state, put, remove, undo, depth, undo, redo, clearSamples, cfg, setCfg, auth, refreshAuth, status, message, lastSynced, sync]);
+    ready, state, put, remove, mirror, undo, redo, canUndo: depth.undo > 0, canRedo: depth.redo > 0, clearSamples, cfg, setCfg, auth, refreshAuth, status, message, lastSynced, sync,
+  }), [ready, state, put, remove, mirror, undo, depth, undo, redo, clearSamples, cfg, setCfg, auth, refreshAuth, status, message, lastSynced, sync]);
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }

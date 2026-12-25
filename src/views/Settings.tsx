@@ -6,6 +6,7 @@ import { Section } from '../ui';
 import { useConnect } from './connect/useConnect';
 import { ConnectSteps } from './connect/ConnectSteps';
 import { Names } from './Names';
+import { Share } from './Share';
 import { About } from './settings/About';
 import { Appearance } from './settings/Appearance';
 
@@ -21,6 +22,7 @@ export function Settings() {
       <Section title="This phone">
         <m-textfield label="Your name, shown on ticks" variant="outlined" value={name} onInput={(e: any) => { setName(e.target.value); if (e.target.value.trim()) renameDevice(e.target.value.trim()); }} />
       </Section>
+      <Share />
       <Names />
       <Appearance />
       <Section title="Data">

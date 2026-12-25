@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Dialog } from '../Dialog';
 import { icon } from '../icons';
+import { canFetch, fetchPage, isLink } from '../link';
 import { live, slug, type Recipe } from '../model';
 import { Area, go, Group } from '../parts';
 import { fromJson, parseRecipe, stamp, toMarkdown } from '../recipe';
@@ -18,6 +19,7 @@ export function Recipes() {
   const [mode, setMode] = useState<Mode>('paste');
   const [form, setForm] = useState(blank);
   const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
   const files = useRef<HTMLInputElement>(null);
   const set = (patch: Partial<typeof blank>) => setForm((f) => ({ ...f, ...patch }));
   const close = () => { setOpen(false); setForm(blank); setError(''); };
@@ -36,14 +38,24 @@ export function Recipes() {
     put('recipes', { id, text: stamp(text) });
     return id;
   };
-  const save = () => {
+  const read = async () => {
+    if (!isLink(form.json)) return fromJson(form.json);
+    if (!canFetch) throw new Error('Links work in the Android app. Here, paste the source of the page.');
+    const draft = fromJson(await fetchPage(form.json));
+    return { ...draft, url: draft.url || form.json.trim() };
+  };
+  const save = async () => {
+    setBusy(true);
+    setError('');
     try {
-      const draft = mode === 'paste' ? fromJson(form.json) : { title: form.title.trim(), servings: form.servings, time: form.time, ingredients: lines(form.ingredients), steps: lines(form.steps) };
+      const draft = mode === 'paste' ? await read() : { title: form.title.trim(), servings: form.servings, time: form.time, ingredients: lines(form.ingredients), steps: lines(form.steps) };
       const id = add(draft.title, toMarkdown(draft));
       close();
       go(`recipe/${id}`);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
     }
   };
   const importFiles = async (list: FileList | null) => {
@@ -81,7 +93,7 @@ export function Recipes() {
       <div className="list">{rest.map(row)}</div>
       <Fab label="Add recipe" onClick={() => setOpen(true)} />
       <Dialog open={open} title="Add a recipe" onClose={close}
-        actions={<><m-button variant="text" onClick={close}>Cancel</m-button><m-button variant="filled" disabled={!valid || undefined} onClick={save}>Add</m-button></>}>
+        actions={<><m-button variant="text" onClick={close}>Cancel</m-button><m-button variant="filled" disabled={!valid || busy || undefined} onClick={() => void save()}>{busy ? 'Reading' : 'Add'}</m-button></>}>
         <div className="actions-row">
           <m-button variant={mode === 'paste' ? 'tonal' : 'text'} onClick={() => setMode('paste')}>Paste</m-button>
           <m-button variant={mode === 'write' ? 'tonal' : 'text'} onClick={() => setMode('write')}>Write</m-button>
@@ -89,7 +101,7 @@ export function Recipes() {
         </div>
         <input ref={files} type="file" accept=".md,text/markdown" multiple hidden onChange={(e) => void importFiles(e.target.files)} />
         {mode === 'paste' ? (
-          <Area label="Recipe JSON, or the source of a recipe page" value={form.json} onChange={(json) => set({ json })} rows={8} />
+          <Area label={canFetch ? 'A link, recipe JSON or page source' : 'Recipe JSON, or the source of a recipe page'} value={form.json} onChange={(json) => set({ json })} rows={8} />
         ) : (
           <>
             <m-textfield label="Name" variant="outlined" value={form.title} onInput={(e: any) => set({ title: e.target.value })} />

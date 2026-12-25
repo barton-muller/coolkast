@@ -45,3 +45,21 @@ test('no layout overflow', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0);
   }
 });
+
+test('a family link shows only the list and takes ticks and additions', async ({ page }) => {
+  let records: Record<string, object> = { 'list-onion': { id: 'list-onion', item: 'onion', amount: '2', section: 'Fruit and veg', updatedAt: 1 } };
+  await page.route('https://git-as-backend-central.barton-fna.workers.dev/**', async (route) => {
+    const body = route.request().postDataJSON();
+    if (route.request().url().endsWith('/join')) return route.fulfill({ json: { sessionToken: 's' } });
+    if (body.op === 'write') records = JSON.parse(body.opArgs.changes['shared.json']);
+    return route.fulfill({ json: body.op === 'write' ? 'r2' : { revision: 'r1', files: { 'shared.json': JSON.stringify(records) } } });
+  });
+  await page.goto('/#/family/abc.def');
+  await expect(page.getByText('onion', { exact: true })).toBeVisible();
+  await expect(page.getByRole('navigation')).toHaveCount(0);
+  await page.getByText('onion', { exact: true }).click();
+  await page.getByRole('textbox', { name: 'Add something' }).fill('biscuits');
+  await page.getByRole('textbox', { name: 'Add something' }).press('Enter');
+  await expect(page.getByText('biscuits', { exact: true })).toBeVisible();
+  await expect.poll(() => Object.keys(records).length).toBe(3);
+});

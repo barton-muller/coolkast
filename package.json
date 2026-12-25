@@ -21,18 +21,20 @@
     "screenshots": "node scripts/screenshots.mjs",
     "sync:starter": "node scripts/sync-starter.mjs",
     "rename": "node scripts/rename.mjs",
-    "check:starter": "node scripts/check-starter.mjs"
+    "check:starter": "node scripts/check-starter.mjs",
+    "test:family": "node scripts/check-family.mjs"
   },
   "dependencies": {
     "@fabianlars/tauri-plugin-oauth": "^2.1.0",
     "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-http": "~2.9.0",
     "@tauri-apps/plugin-opener": "^2.7.3",
     "git-as-backend": "github:barton-muller/git-as-backend#v0.6.0",
     "idb-keyval": "^6.3.0",
+    "ingredient-parser-typescript": "0.3.0",
     "mtrl": "0.10.8",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "ingredient-parser-typescript": "0.3.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@material-symbols/svg-400": "^0.40.0",

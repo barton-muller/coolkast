@@ -16,4 +16,6 @@ export const GACB_KINDS: Record<Kind, KindInfo> = {
   ticks: { label: 'Ticks', tick: 'done', fields: [...text('item', 'by'), ...flags('done')] },
   skips: { label: 'Already got', fields: text('item') },
   aliases: { label: 'Names', fields: text('alias', 'canonical') },
+  shared: { label: 'Shared list', fields: [...text('item', 'by'), ...flags('done', 'add')] },
+  links: { label: 'Family link', fields: text('shareId', 'secret') },
 };
